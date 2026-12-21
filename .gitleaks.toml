@@ -1,0 +1,28 @@
+title = "Security Lab Gitleaks Configuration"
+
+[extend]
+useDefault = true
+
+# Extra local rules supplement Gitleaks' maintained default rules.
+[[rules]]
+id = "lab-bearer-token"
+description = "Bearer token in an authorization header"
+regex = '''(?i)\bauthorization\s*[:=]\s*["']?bearer\s+[a-z0-9._~+/=-]{12,}'''
+secretGroup = 0
+keywords = ["authorization", "bearer"]
+
+[[rules]]
+id = "lab-private-key-header"
+description = "Private key PEM header"
+regex = '''-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----'''
+keywords = ["BEGIN", "PRIVATE KEY"]
+
+[allowlist]
+description = "Allow only clearly synthetic examples in documentation"
+paths = [
+  '''README\.md''',
+  '''SECURITY\.md'''
+]
+regexes = [
+  '''EXAMPLE_ONLY_NOT_A_REAL_SECRET'''
+]
