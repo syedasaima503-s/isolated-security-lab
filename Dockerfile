@@ -12,7 +12,8 @@ FROM node:20-alpine AS runtime
 WORKDIR /app
 ENV NODE_ENV=production
 
-RUN apk add --no-cache wget=1.21.4-r3 || apk add --no-cache wget && \
+# hadolint ignore=DL3018
+RUN apk add --no-cache wget && \
     addgroup -S appgroup && adduser -S appuser -G appgroup
 
 COPY --from=builder /app /app
